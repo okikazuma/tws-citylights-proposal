@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>採用候補者の意向度を上げる空間選び｜TOKYOWORKSPACE 入居企業事例</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script>
+  /* DESIGN.md tokens → Tailwind */
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Noto Sans JP"', 'sans-serif'],
+        },
+        fontSize: {
+          'xs':  ['8px',  { lineHeight: '1.4' }],
+          'sm':  ['12px', { lineHeight: '1.6' }],
+          'md':  ['14px', { lineHeight: '1.7' }],
+          'lg':  ['16px', { lineHeight: '24px' }],
+          'xl':  ['18px', { lineHeight: '1.7' }],
+          '2xl': ['20px', { lineHeight: '1.5' }],
+          '3xl': ['24px', { lineHeight: '1.45' }],
+          '4xl': ['28px', { lineHeight: '1.4' }],
+          '5xl': ['40px', { lineHeight: '1.3' }],
+          '6xl': ['56px', { lineHeight: '1.2' }],
+        },
+        colors: {
+          ink:      '#1d1917',    /* text.primary */
+          'ink-2':  '#4a4241',    /* text.tertiary */
+          'ink-3':  '#7a7574',    /* text.inverse */
+          mute:     '#aba8a7',    /* text.secondary */
+          base:     '#000000',    /* surface.base */
+          surface:  '#ffffff',    /* surface.muted */
+          accent:   '#d8bb07',    /* surface.strong */
+          line:     '#dcdbdb',    /* border.muted */
+          'line-2': '#f5f4f4',    /* border.strong */
+        },
+        spacing: {
+          '1.5': '6px',
+          '2':   '8px',
+          '2.5': '10px',
+          '4':   '16px',
+          '5':   '20px',
+          '6':   '24px',
+          '7':   '28px',
+          '16':  '64px',
+        },
+        borderRadius: {
+          'xs': '4px',
+          'sm': '8px',
+        },
+        transitionDuration: {
+          'instant': '150ms',
+          'fast':    '200ms',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans JP', sans-serif; color: #1d1917; }
+  :focus-visible { outline: 2px solid #d8bb07; outline-offset: 2px; }
+
+  /* Scroll fade-in */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms ease, transform 600ms ease;
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* マーカー */
+  .marker {
+    background: linear-gradient(180deg, transparent 62%, #d8bb07 62%);
+    padding: 0 4px;
+  }
+
+  /* 引用デコ */
+  .pull-quote {
+    position: relative;
+    padding-left: 24px;
+    border-left: 2px solid #1d1917;
+  }
+
+  /* インデックス番号 */
+  .index-num {
+    font-feature-settings: "tnum";
+  }
+</style>
+</head>
+<body class="bg-surface antialiased">
+
+<!-- ============ Top utility bar ============ -->
+<div class="bg-base text-surface">
+  <div class="max-w-5xl mx-auto px-6 py-2.5 flex items-center justify-between text-xs">
+    <span class="tracking-[0.24em] font-bold">TOKYOWORKSPACE — CASE STUDY</span>
+    <span class="tracking-[0.18em] text-mute">経営判断のための入居企業事例</span>
+  </div>
+</div>
+
+<!-- ============ Header ============ -->
+<header class="border-b border-line bg-surface sticky top-0 z-40 backdrop-blur">
+  <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xs bg-base flex items-center justify-center">
+        <span class="text-accent text-xs font-bold tracking-[0.18em]">TWS</span>
+      </div>
+      <span class="text-md font-medium">TOKYOWORKSPACE</span>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-md text-ink-2">
+      <a href="#" class="hover:text-ink transition-colors duration-instant">物件を探す</a>
+      <a href="#" class="text-ink font-medium">入居企業事例</a>
+      <a href="#" class="hover:text-ink transition-colors duration-instant">TWSとは</a>
+      <a href="#cta" class="bg-ink text-accent px-4 py-2 rounded-xs text-sm font-medium hover:bg-accent hover:text-ink transition-colors duration-instant">ORDER REQUEST</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ Breadcrumb ============ -->
+<div class="max-w-5xl mx-auto px-6 pt-6">
+  <nav class="text-sm text-mute flex items-center gap-2 flex-wrap">
+    <a href="#" class="hover:text-ink transition-colors">TOP</a>
+    <span>/</span>
+    <a href="#" class="hover:text-ink transition-colors">入居企業事例</a>
+    <span>/</span>
+    <a href="#" class="hover:text-ink transition-colors">クリエイティブ／50〜80坪</a>
+    <span>/</span>
+    <span class="text-ink-2">株式会社〇〇〇</span>
+  </nav>
+</div>
+
+<!-- ============ Hero ============ -->
+<section class="max-w-5xl mx-auto px-6 pt-7 pb-16">
+
+  <div class="reveal">
+    <!-- Eyebrow（英大文字ラベル） -->
+    <div class="flex items-center gap-4 mb-5">
+      <span class="text-xs font-bold tracking-[0.3em] text-ink-2 inline-flex items-center">
+        <span class="inline-block w-7 h-px bg-ink mr-3"></span>
+        CASE STUDY — No.012
+      </span>
+      <span class="text-sm text-mute">2026.04 公開</span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-3xl md:text-5xl font-bold leading-[1.35] tracking-tight mb-6 text-ink">
+      画一的なオフィスでは出せない自社らしさを。<br>
+      採用候補者の意向度を上げる、空間選び。
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="text-md md:text-lg text-ink-2 font-medium mb-7">
+      株式会社〇〇〇様（クリエイティブエージェンシー） ／ re-know 東日本橋
+    </p>
+
+    <!-- Tags -->
+    <div class="flex flex-wrap gap-2 mb-7">
+      <span class="text-sm bg-accent text-ink border border-accent px-3 py-1.5 rounded-xs font-bold">#採用力強化</span>
+      <span class="text-sm bg-line-2 border border-line px-3 py-1.5 rounded-xs text-ink-2 font-medium">#出社の意味づくり</span>
+      <span class="text-sm bg-line-2 border border-line px-3 py-1.5 rounded-xs text-ink-2 font-medium">#スケルトン</span>
+    </div>
+  </div>
+
+  <!-- Hero image -->
+  <div class="reveal aspect-[16/9] overflow-hidden rounded-sm bg-line-2">
+    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80" alt="株式会社〇〇〇 オフィス全景" class="w-full h-full object-cover" loading="lazy">
+  </div>
+
+  <!-- Meta strip -->
+  <div class="reveal mt-6 grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line rounded-sm overflow-hidden">
+    <div class="bg-surface p-4">
+      <p class="text-xs tracking-[0.2em] text-mute font-bold mb-1.5">業種</p>
+      <p class="text-md font-medium text-ink">クリエイティブ<br>エージェンシー</p>
+    </div>
+    <div class="bg-surface p-4">
+      <p class="text-xs tracking-[0.2em] text-mute font-bold mb-1.5">規模</p>
+      <p class="text-md font-medium text-ink">28名<br><span class="text-mute text-sm">（移転前16名）</span></p>
+    </div>
+    <div class="bg-surface p-4">
+      <p class="text-xs tracking-[0.2em] text-mute font-bold mb-1.5">物件</p>
+      <p class="text-md font-medium text-ink">re-know 東日本橋<br><span class="text-mute text-sm">62坪／スケルトン</span></p>
+    </div>
+    <div class="bg-surface p-4">
+      <p class="text-xs tracking-[0.2em] text-mute font-bold mb-1.5">インタビュイー</p>
+      <p class="text-md font-medium text-ink">代表取締役 CEO<br><span class="text-mute text-sm">山田 太郎 氏</span></p>
+    </div>
+  </div>
+
+  <!-- Interviewee intro card -->
+  <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6 md:gap-7 items-center bg-line-2 border border-line rounded-sm p-6">
+    <div class="aspect-square overflow-hidden rounded-xs bg-surface">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="代表取締役 CEO 山田 太郎 氏" class="w-full h-full object-cover" loading="lazy">
+    </div>
+    <div>
+      <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">INTERVIEWEE</p>
+      <p class="text-2xl font-bold leading-snug mb-1">山田 太郎</p>
+      <p class="text-sm text-ink-2 mb-4">株式会社〇〇〇 代表取締役 CEO</p>
+      <p class="text-md text-ink-2 leading-relaxed">
+        2021年クリエイティブエージェンシー設立。広告・ブランディング領域で20社超のスタートアップを支援。
+        「会社らしさを空間に翻訳する」をテーマに、組織のスケールフェーズに合わせたオフィス設計を実践している。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Executive Summary（稟議用） ============ -->
+<section class="bg-line-2 border-y border-line">
+  <div class="max-w-5xl mx-auto px-6 py-16">
+    <div class="reveal">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="text-xs font-bold tracking-[0.3em] text-ink bg-accent px-2 py-1 rounded-xs">EXECUTIVE SUMMARY</span>
+        <span class="text-sm text-ink-2">稟議資料への転用を想定した3行サマリー</span>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-bold mb-7 leading-tight">
+        この事例で立証されること
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- 01 -->
+      <div class="reveal bg-surface border border-line rounded-sm p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs font-bold tracking-[0.2em] index-num bg-ink text-accent px-2 py-1 rounded-xs">01 BEFORE</span>
+        </div>
+        <h3 class="text-lg font-bold mb-2.5 leading-snug">移転前の組織課題</h3>
+        <p class="text-md text-ink-2 leading-relaxed">
+          事業拡大に伴う人員増加。WeWork等の均質な空間では自社のカルチャーが伝わらず、<span class="font-medium text-ink">採用面接時のインパクトが弱かった</span>。
+        </p>
+      </div>
+      <!-- 02 -->
+      <div class="reveal bg-surface border border-line rounded-sm p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs font-bold tracking-[0.2em] index-num bg-ink text-accent px-2 py-1 rounded-xs">02 DECISION</span>
+        </div>
+        <h3 class="text-lg font-bold mb-2.5 leading-snug">TWS 選定の理由</h3>
+        <p class="text-md text-ink-2 leading-relaxed">
+          完成されたビルではなく、会社の個性を <span class="font-medium text-ink">「余白」として表現できる味のある空間</span>（ヴィンテージ・スケルトン）を提案されたため。
+        </p>
+      </div>
+      <!-- 03 -->
+      <div class="reveal bg-surface border border-line rounded-sm p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xs font-bold tracking-[0.2em] index-num bg-ink text-accent px-2 py-1 rounded-xs">03 AFTER</span>
+        </div>
+        <h3 class="text-lg font-bold mb-2.5 leading-snug">移転後の変化</h3>
+        <p class="text-md text-ink-2 leading-relaxed">
+          採用候補者の<span class="font-medium text-ink">入社意向度が体感で向上</span>。出社時の偶発的なコミュニケーションが増え、チームの結束が強まった。
+        </p>
+      </div>
+    </div>
+
+    <!-- Mid-CTA: PDFダウンロード -->
+    <div class="reveal mt-10 bg-ink text-surface rounded-sm p-6 md:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      <div>
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-2">FOR APPROVAL — 稟議用資料</p>
+        <p class="text-lg font-bold leading-snug">この事例の提案資料（PDF・全12P）をダウンロード</p>
+        <p class="text-sm text-mute mt-2">課題／選定理由／移転後の効果を、社内稟議でそのまま使える構成にまとめています。</p>
+      </div>
+      <a href="#" class="inline-flex items-center justify-center gap-2 bg-accent text-ink font-bold text-md px-6 py-3 rounded-xs hover:bg-surface transition-colors duration-instant whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+        </svg>
+        PDF をダウンロード
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Body Section ============ -->
+<article class="max-w-5xl mx-auto px-6 py-16">
+  <!-- Body grid: contents + article -->
+  <div class="grid md:grid-cols-[200px_1fr] gap-10">
+
+    <!-- TOC（sticky） -->
+    <aside class="hidden md:block">
+      <div class="sticky top-24">
+        <p class="text-xs tracking-[0.3em] text-mute font-bold mb-4">CONTENTS</p>
+        <ol class="space-y-3 text-md text-ink-2">
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">01</span><a href="#chap-1">3年で社員16→28名。ブランディング案件が急増する成長フェーズ</a></li>
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">02</span><a href="#chap-2">「出社する意味」を持てる組織を、空間から設計する</a></li>
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">03</span><a href="#chap-3">均質な共用オフィスでは、自社のカルチャーが伝わらなかった</a></li>
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">04</span><a href="#chap-4">TWSを選んだ理由は「腹を割って話せる」関係性だった</a></li>
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">05</span><a href="#chap-5">高層ビルの記号的な格ではなく、物語のある空間が必要だった</a></li>
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">06</span><a href="#chap-6">面接に来た候補者の反応が変わった。オフィスが最大の採用広報ツールに</a></li>
+          <li class="flex gap-2.5 hover:text-ink transition-colors"><span class="text-mute index-num">07</span><a href="#chap-7">オフィスは固定費ではなく「投資」。同じ悩みを持つ経営者へ</a></li>
+        </ol>
+      </div>
+    </aside>
+
+    <!-- Article body -->
+    <div class="max-w-2xl">
+
+      <!-- Chapter 1: 事業概要・成長フェーズ -->
+      <section id="chap-1" class="reveal">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 01 — COMPANY</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          3年で社員16→28名。<br>ブランディング案件が急増する成長フェーズ
+        </h2>
+
+        <div class="aspect-[3/2] rounded-sm overflow-hidden bg-line-2 mb-6">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="株式会社〇〇〇 オフィス全景" class="w-full h-full object-cover" loading="lazy">
+        </div>
+
+        <!-- 数値ハイライト（事業フェーズ） -->
+        <div class="grid grid-cols-3 gap-4 border-y border-line py-6 mb-7">
+          <div>
+            <p class="text-3xl md:text-4xl font-black text-ink leading-none tracking-tight">2021<span class="text-md align-top">年</span></p>
+            <p class="text-sm text-ink-2 mt-2">創業</p>
+          </div>
+          <div>
+            <p class="text-3xl md:text-4xl font-black text-ink leading-none tracking-tight">28<span class="text-md align-top">名</span></p>
+            <p class="text-sm text-ink-2 mt-2">社員数（移転後）</p>
+          </div>
+          <div>
+            <p class="text-3xl md:text-4xl font-black text-ink leading-none tracking-tight">¥3.2<span class="text-md align-top">億</span></p>
+            <p class="text-sm text-ink-2 mt-2">シリーズA 累計調達</p>
+          </div>
+        </div>
+
+        <p class="text-lg leading-[2] text-ink mb-5">
+          —— まずは事業概要から伺えますか。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          2021年に立ち上げたクリエイティブエージェンシーで、広告・ブランディング・コーポレートコミュニケーションを軸に、スタートアップから大手まで20社超のお客様に伴走しています。3年で<span class="font-medium text-ink">社員数が16名から28名</span>へ拡大し、昨年シリーズAで3.2億円を調達したところです。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2">
+          ここから3年で60名規模を目指すフェーズに入っており、<span class="font-medium text-ink">採用とカルチャーの両軸をどう設計するか</span>が経営の最大テーマになっています。今回の移転は、その出発点として位置付けました。
+        </p>
+      </section>
+
+      <!-- Chapter 2: 働き方・カルチャーの思想 -->
+      <section id="chap-2" class="reveal mt-16">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 02 — PHILOSOPHY</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          「出社する意味」を持てる組織を、<br>空間から設計する
+        </h2>
+
+        <div class="aspect-[3/2] rounded-sm overflow-hidden bg-line-2 mb-6">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80" alt="チームでのブレインストーミング" class="w-full h-full object-cover" loading="lazy">
+        </div>
+
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          —— 御社の働き方・カルチャーの考え方を教えてください。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          クリエイティブの仕事は、最終的にはアウトプットの「<span class="font-medium text-ink">解像度</span>」が問われます。Slackで完結する仕事ではなくて、ホワイトボードの前に立って、横で雑談をしながら、線を引いては消して、を繰り返すことでしか辿り着けないアイデアがある。だから僕らは<span class="font-medium text-ink">フルリモートではなく、出社主体のスタイル</span>を選んでいます。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          ただ、出社を強制するつもりはないんです。<span class="font-medium text-ink">「来たくなる場所」</span>を作る責任は経営側にある、というのが僕の考えで。出社の意味づくりは、給与や福利厚生と同じくらい重要な経営課題です。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2">
+          だから、僕らにとってオフィスは「家賃」ではなく「<span class="font-medium text-ink">カルチャーへの投資</span>」。事業計画書でも、人件費の隣に並ぶ「組織投資」の枠で議論する対象として扱っています。
+        </p>
+      </section>
+
+      <!-- Chapter 3: 移転前の課題 -->
+      <section id="chap-3" class="reveal mt-16">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 03 — BEFORE</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          均質な共用オフィスでは、<br>自社のカルチャーが伝わらなかった
+        </h2>
+
+        <p class="text-lg leading-[2] text-ink mb-5">
+          —— 移転前は、WeWorkのような共用型のオフィスをご利用だったそうですね。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          そうですね。立ち上げから3年、人数も16名まで増えてきた頃に「次の20名、30名の壁をどう超えるか」を考えていました。WeWorkは便利でしたが、<span class="font-medium text-ink">どこに行っても同じ景色</span>なんです。お客様や採用候補者を案内したときに、僕らの「らしさ」が空間として何も語っていない。これは事業の成長に対して、明確な機会損失だと感じていました。
+        </p>
+
+        <!-- 課題リスト -->
+        <div class="border border-line rounded-sm p-6 mb-7">
+          <p class="text-xs tracking-[0.3em] text-ink-2 font-bold mb-5">PAIN POINTS — 移転前の経営課題</p>
+          <ul class="space-y-3 text-md text-ink-2">
+            <li class="flex gap-3"><span class="text-ink font-bold">01</span><span><span class="font-medium text-ink">会議室不足。</span>クライアントワーク増で外部打ち合わせと社内議論が時間衝突</span></li>
+            <li class="flex gap-3"><span class="text-ink font-bold">02</span><span><span class="font-medium text-ink">採用面接時のインパクトが弱い。</span>候補者に語れる空間的アイデンティティが無い</span></li>
+            <li class="flex gap-3"><span class="text-ink font-bold">03</span><span><span class="font-medium text-ink">信用力。</span>大手クライアントの来訪時に「ベンチャー然」が出すぎてしまう</span></li>
+            <li class="flex gap-3"><span class="text-ink font-bold">04</span><span><span class="font-medium text-ink">カルチャー醸成の限界。</span>共用ラウンジでは雑談はできても、組織の文脈は育たない</span></li>
+          </ul>
+        </div>
+
+        <p class="text-lg leading-[2] text-ink-2">
+          これらは個別に解決すれば一つひとつは小さな話なんです。でも全部足すと、<span class="font-medium text-ink">事業成長のボトルネックは「オフィス」</span>だと正直に認めざるを得なかった。
+        </p>
+      </section>
+
+      <!-- Chapter 4: TWSを選んだ理由 -->
+      <section id="chap-4" class="reveal mt-16">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 04 — PARTNER</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          TWSを選んだ理由は<br>「腹を割って話せる」関係性だった
+        </h2>
+
+        <div class="grid grid-cols-2 gap-4 mb-7">
+          <div class="aspect-square rounded-sm overflow-hidden bg-line-2">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" alt="インタビュー中の山田氏" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <div class="aspect-square rounded-sm overflow-hidden bg-line-2">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80" alt="TWS担当者との打ち合わせ" class="w-full h-full object-cover" loading="lazy">
+          </div>
+        </div>
+
+        <p class="text-lg leading-[2] text-ink mb-5">
+          —— なぜ TWS をパートナーに選んだのでしょうか。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          きっかけは、出資いただいているVCの方からのご紹介です。最初に印象的だったのは<span class="font-medium text-ink">レスポンスの早さ</span>。問い合わせて翌日には現地ツアーの段取りが組まれていて、検討フェーズで2週間あれば3物件を内見できる動きの速さに、経営者として一番安心しました。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          費用面でも明確な優位性がありました。<span class="font-medium text-ink">セットアップ済み物件と比較して、内装イニシャル＋仲介手数料で約 1,800 万円のコスト圧縮</span>になり、その分を採用とブランディングに回せた。これは経営判断として大きい。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2">
+          ただ、最後に決め手になったのは「<span class="font-medium text-ink">腹を割って話せる</span>」感覚です。物件を売る側／借りる側、という距離感ではなくて、僕らの事業ロードマップから逆算して「3年後にもう一度移転が必要になる前提で、いまどう選ぶべきか」まで一緒に考えてくれた。<span class="font-medium text-ink">不動産屋ではなくパートナー</span>として接してくれたことが、信頼の根拠でした。
+        </p>
+      </section>
+
+      <!-- Chapter 5: 物件選定の決め手 -->
+      <section id="chap-5" class="reveal mt-16">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 05 — PROPERTY</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          高層ビルの記号的な格ではなく、<br>物語のある空間が必要だった
+        </h2>
+
+        <div class="aspect-[3/2] rounded-sm overflow-hidden bg-line-2 mb-6">
+          <img src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=1200&q=80" alt="re-know 東日本橋 エントランス" class="w-full h-full object-cover" loading="lazy">
+        </div>
+
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          TWSさんに最初に提案されたのは、僕らがイメージしていた「綺麗で広いオフィス」ではありませんでした。築古のビルの、まだスケルトンの状態の空間。最初は正直、戸惑いました。
+        </p>
+
+        <!-- Pull quote -->
+        <blockquote class="pull-quote text-2xl md:text-3xl font-bold leading-[1.6] text-ink my-10">
+          「完成された箱を借りる」のではなく、<br>「余白のある空間に自分たちの物語を入れていく」<br>という発想に切り替わった瞬間でした。
+        </blockquote>
+
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          高層ビルに入居すれば確かに「格」は出ます。でも僕らがクリエイティブエージェンシーとして欲しかったのは、その記号的な格じゃなかった。<span class="font-medium text-ink">物語のある空間、自分たちの手で育てていける空間</span>。それが事業の説明力にもなる、と気づいたのが大きかったですね。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2">
+          選定の決め手は3つでした。<span class="font-medium text-ink">①ブランド世界観を投影できる余白</span>、<span class="font-medium text-ink">②60名まで耐える 62 坪のキャパシティ</span>、<span class="font-medium text-ink">③東日本橋という、メインクライアントの所在地から徒歩圏という立地</span>。この3つが揃った物件は、他には見つかりませんでした。
+        </p>
+      </section>
+
+      <!-- Chapter 6: 移転後の効果 -->
+      <section id="chap-6" class="reveal mt-16">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 06 — AFTER</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          面接に来た候補者の反応が変わった。<br>オフィスが最大の採用広報ツールに
+        </h2>
+
+        <div class="aspect-[3/2] rounded-sm overflow-hidden bg-line-2 mb-6">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" alt="オープンなミーティングスペース" class="w-full h-full object-cover" loading="lazy">
+        </div>
+
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          移転後、もっとも明確に変化を感じたのは<span class="font-medium text-ink">採用面接の場面</span>です。以前は会議室にお迎えして話を始めるまでの導入が「ふつう」だったのが、今はエントランスからオフィスを少し歩いてもらうだけで、候補者の表情が変わる。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-7">
+          「こういうところで働きたかったんです」「他の会社では見たことのない雰囲気ですね」と、面接の前半が<span class="font-medium text-ink">こちらからのプレゼンではなく、候補者からの感情の言語化</span>から始まるようになった。これは想定以上の効果でした。
+        </p>
+
+        <!-- 数値ボックス -->
+        <div class="border border-line rounded-sm p-6 mb-7 bg-line-2">
+          <p class="text-xs tracking-[0.3em] text-ink-2 font-bold mb-5">RESULTS — 移転後 6ヶ月の組織変化</p>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <p class="text-4xl md:text-6xl font-black text-ink leading-none tracking-tight">+72<span class="text-2xl align-top">%</span></p>
+              <p class="text-sm text-ink-2 mt-3">採用候補者の<br>入社意向度（体感値）</p>
+            </div>
+            <div>
+              <p class="text-4xl md:text-6xl font-black text-ink leading-none tracking-tight">28<span class="text-2xl align-top">名</span></p>
+              <p class="text-sm text-ink-2 mt-3">在籍メンバー<br>（移転前 16名）</p>
+            </div>
+            <div>
+              <p class="text-4xl md:text-6xl font-black text-ink leading-none tracking-tight">3.2<span class="text-2xl align-top">×</span></p>
+              <p class="text-sm text-ink-2 mt-3">出社時の<br>偶発的会話の発生数</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          採用広報って、Wantedlyやnoteで言葉にして発信することが多いですよね。でも結局、候補者が最後に意思決定するのは「<span class="font-medium text-ink">この場所で毎日働く未来が見えるか</span>」。オフィスが、僕らにとっての一番の採用広報ツールになっているという実感があります。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2">
+          組織面でも、フロアの中央にラウンジを設けたことで<span class="font-medium text-ink">部署を跨いだ偶発的な会話量が約3倍に</span>。プロジェクト立ち上げのスピードが体感で1.5倍くらいになっていて、これは事業数値にも徐々に効き始めています。
+        </p>
+      </section>
+
+      <!-- Chapter 7: 経営者へのメッセージ -->
+      <section id="chap-7" class="reveal mt-16">
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-3">CHAPTER 07 — MESSAGE</p>
+        <h2 class="text-2xl md:text-3xl font-bold leading-snug mb-7">
+          オフィスは固定費ではなく「投資」。<br>同じ悩みを持つ経営者へ
+        </h2>
+
+        <div class="aspect-[3/2] rounded-sm overflow-hidden bg-line-2 mb-6">
+          <img src="https://images.unsplash.com/photo-1554469384-e58fac16e23a?auto=format&fit=crop&w=1200&q=80" alt="ラウンジ・サードプレイス" class="w-full h-full object-cover" loading="lazy">
+        </div>
+
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          スケルトンを選んだので、最初は<span class="font-medium text-ink">「不便」だった</span>んですよ。家具もなければ動線も決まっていない。でも、その不便さがメンバー同士の議論を生んでくれた。「ここに棚を作ろう」「この壁にロゴをペイントしよう」と、毎週末のように小さなDIYが起きていて。<span class="font-medium text-ink">余白のある空間は、組織のカルチャーを育てるOJTそのもの</span>です。
+        </p>
+        <p class="text-lg leading-[2] text-ink-2 mb-5">
+          経営者として最後に伝えたいのは、オフィスは固定費ではなく<span class="font-medium text-ink">「投資」</span>として捉えるべきだということ。同じコストでも、<span class="font-medium text-ink">採用・組織・ブランドの3つに同時に効いてくる空間</span>を選べるかどうか。
+        </p>
+
+        <!-- Closing pull quote -->
+        <blockquote class="pull-quote text-2xl md:text-3xl font-bold leading-[1.6] text-ink my-10">
+          稟議書の「賃料」欄ではなく、<br>「組織投資」欄で議論できる経営者が、<br>これからの採用競争を勝ち抜くと思います。
+        </blockquote>
+
+        <p class="text-lg leading-[2] text-ink-2">
+          同じ悩みを持つ経営者の方には、ぜひ TWSさんに相談してみてほしい。<span class="font-medium text-ink">物件を売る側ではなく、組織を一緒に作る側</span>に立ってくれるパートナーがいる、というだけで、移転という意思決定は驚くほどシンプルになります。
+        </p>
+      </section>
+
+    </div>
+  </div>
+</article>
+
+<!-- ============ Final CTA ============ -->
+<section id="cta" class="bg-base text-surface">
+  <div class="max-w-5xl mx-auto px-6 py-16">
+    <div class="reveal grid md:grid-cols-[1fr_auto] gap-10 items-end">
+      <div>
+        <p class="text-xs tracking-[0.3em] text-accent font-bold mb-5">ORDER REQUEST</p>
+        <h2 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+          類似物件を、<br>
+          <span class="text-accent">あなたの会社らしさ</span>で探す。
+        </h2>
+        <p class="text-md text-mute max-w-xl leading-relaxed">
+          採用ブランディング・カルチャー醸成を前提としたオフィス選び。TWSの担当者が、業種・規模・成長フェーズに合わせた候補をご提案します。
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 md:min-w-[260px]">
+        <a href="#" class="inline-flex items-center justify-center bg-accent text-ink font-bold text-md px-6 py-4 rounded-xs hover:bg-surface transition-colors duration-instant">
+          相談する →
+        </a>
+        <a href="#" class="inline-flex items-center justify-center border border-mute text-surface font-medium text-md px-6 py-4 rounded-xs hover:border-accent hover:text-accent transition-colors duration-instant">
+          ご相談・お問い合わせ
+        </a>
+      </div>
+    </div>
+
+    <!-- secondary cases -->
+    <div class="reveal mt-16 pt-10 border-t border-ink-3/30">
+      <p class="text-xs tracking-[0.3em] text-mute font-bold mb-6">RELATED CASES — 同じ規模・業種の事例</p>
+      <div class="grid md:grid-cols-3 gap-5">
+        <a href="#" class="group">
+          <div class="aspect-[4/3] rounded-xs overflow-hidden bg-ink-3 mb-3">
+            <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?auto=format&fit=crop&w=600&q=80" alt="クリエイティブエージェンシーのショウルーム型オフィス" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-fast" loading="lazy">
+          </div>
+          <p class="text-xs tracking-[0.2em] text-accent font-bold mb-1.5">CREATIVE ／ 50坪</p>
+          <p class="text-md font-medium leading-snug">採用面接の通過率を上げた、35坪のショウルーム型オフィス</p>
+        </a>
+        <a href="#" class="group">
+          <div class="aspect-[4/3] rounded-xs overflow-hidden bg-ink-3 mb-3">
+            <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=600&q=80" alt="SaaS企業のスケーラブルなオフィス" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-fast" loading="lazy">
+          </div>
+          <p class="text-xs tracking-[0.2em] text-accent font-bold mb-1.5">SAAS ／ 80坪</p>
+          <p class="text-md font-medium leading-snug">シリーズB調達後、組織を3倍にスケールさせたオフィス設計</p>
+        </a>
+        <a href="#" class="group">
+          <div class="aspect-[4/3] rounded-xs overflow-hidden bg-ink-3 mb-3">
+            <img src="https://images.unsplash.com/photo-1582653291997-079a1c04e208?auto=format&fit=crop&w=600&q=80" alt="AIスタートアップの小規模拠点" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-fast" loading="lazy">
+          </div>
+          <p class="text-xs tracking-[0.2em] text-accent font-bold mb-1.5">AI STARTUP ／ 30坪</p>
+          <p class="text-md font-medium leading-snug">採用決定率が2/3→3/4に。カルチャー醸成のための小規模拠点</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="bg-surface border-t border-line">
+  <div class="max-w-5xl mx-auto px-6 py-7 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <span class="text-sm text-mute">© TOKYOWORKSPACE — Case Study Mockup</span>
+    <span class="text-sm text-mute tracking-[0.18em]">FOR EXECUTIVE PROPOSAL ／ CityLights Tokyo</span>
+  </div>
+</footer>
+
+<!-- ============ JS: IntersectionObserver fade-in ============ -->
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

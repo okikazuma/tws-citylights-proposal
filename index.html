@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>TOKYOWORKSPACE｜株式会社CityLights Tokyo様ご提案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d1917;
+    --ink-2: #4a4241;
+    --ink-3: #7a7574;
+    --mute: #aba8a7;
+    --base: #000000;
+    --surface: #ffffff;
+    --accent: #d8bb07;
+    --line: #dcdbdb;
+    --line-2: #f5f4f4;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--ink);
+    background: var(--surface);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  .topbar { background: var(--base); color: var(--surface); }
+  .topbar__inner {
+    max-width: 960px; margin: 0 auto; padding: 10px 24px;
+    display: flex; justify-content: space-between;
+    font-size: 12px; letter-spacing: 0.18em;
+  }
+  .topbar__brand { font-weight: 700; letter-spacing: 0.24em; }
+  .topbar__meta { color: var(--mute); }
+
+  /* Header */
+  .header { border-bottom: 1px solid var(--line); }
+  .header__inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand__mark {
+    width: 32px; height: 32px; border-radius: 4px; background: var(--base);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand__mark span {
+    color: var(--accent); font-size: 8px; font-weight: 700; letter-spacing: 0.18em;
+  }
+  .brand__label { font-size: 14px; font-weight: 500; }
+  .header__meta { font-size: 12px; color: var(--mute); }
+
+  /* Hero */
+  .hero { padding: 80px 0 56px; }
+  .hero__eng {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3em;
+    color: var(--ink-2); margin: 0 0 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero__eng::before { content: ''; width: 28px; height: 1px; background: var(--ink); }
+  .hero__catch {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900; line-height: 1.1; letter-spacing: -0.01em;
+    margin: 0 0 24px;
+  }
+  .hero__title {
+    font-size: 20px; font-weight: 700; line-height: 1.6;
+    color: var(--ink); margin: 0 0 20px;
+  }
+  .hero__lead {
+    font-size: 16px; color: var(--ink-2); line-height: 1.85;
+    max-width: 620px; margin: 0;
+  }
+  .hero__meta {
+    margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 16px;
+    font-size: 12px; color: var(--mute);
+  }
+  .hero__meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero__meta span::before {
+    content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+  }
+
+  /* Mockups */
+  .mockups { padding: 64px 0; border-top: 1px solid var(--line); }
+  .mockups__head {
+    display: flex; justify-content: space-between; align-items: end;
+    margin-bottom: 32px; gap: 24px; flex-wrap: wrap;
+  }
+  .mockups__eng {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3em;
+    color: var(--ink-2); margin: 0 0 12px;
+  }
+  .mockups__title {
+    font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.01em;
+  }
+  .mockups__count { font-size: 12px; color: var(--mute); letter-spacing: 0.18em; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 150ms ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -16px rgba(29, 25, 23, 0.18);
+    border-color: var(--accent);
+  }
+  .card__preview {
+    aspect-ratio: 16 / 10;
+    background: var(--line-2);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .card__preview iframe {
+    position: absolute; inset: 0;
+    width: 200%; height: 200%;
+    border: 0;
+    transform: scale(0.5); transform-origin: top left;
+    pointer-events: none;
+  }
+  .card__body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .card__index {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.24em; padding: 4px 8px; border-radius: 4px;
+    background: var(--base); color: var(--accent); margin-bottom: 16px;
+    align-self: flex-start;
+  }
+  .card__title {
+    font-size: 20px; font-weight: 700; line-height: 1.45;
+    margin: 0 0 8px;
+  }
+  .card__sub {
+    font-size: 12px; color: var(--mute); letter-spacing: 0.18em;
+    margin: 0 0 16px; font-weight: 700;
+  }
+  .card__desc {
+    font-size: 14px; color: var(--ink-2); line-height: 1.8;
+    margin: 0 0 24px; flex: 1;
+  }
+  .card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .card__tag {
+    font-size: 12px; color: var(--ink-2); background: var(--line-2);
+    border: 1px solid var(--line); padding: 4px 10px; border-radius: 4px;
+  }
+  .card__cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--ink); color: var(--accent);
+    font-size: 14px; font-weight: 700;
+    padding: 14px 20px; border-radius: 4px;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .card__cta:hover { background: var(--accent); color: var(--ink); }
+  .card__cta::after {
+    content: '→'; margin-left: 8px;
+    transition: transform 200ms ease;
+  }
+  .card__cta:hover::after { transform: translateX(4px); }
+
+  /* Note */
+  .note {
+    margin-top: 64px;
+    padding: 28px;
+    background: var(--line-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  .note__title {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3em;
+    color: var(--ink-2); margin: 0 0 16px;
+  }
+  .note__list {
+    margin: 0; padding: 0; list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .note__list li {
+    font-size: 14px; color: var(--ink-2); line-height: 1.7;
+    display: flex; gap: 12px;
+  }
+  .note__list li::before {
+    content: ''; width: 4px; height: 4px; margin-top: 10px;
+    background: var(--ink); border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* Footer */
+  .footer { border-top: 1px solid var(--line); padding: 24px 0; }
+  .footer__inner {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--mute);
+  }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 40px; }
+    .mockups__title { font-size: 22px; }
+    .footer__inner { flex-direction: column; gap: 8px; align-items: flex-start; }
+  }
+
+  /* Fade-in */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Top -->
+<div class="topbar">
+  <div class="topbar__inner">
+    <span class="topbar__brand">TOKYOWORKSPACE — PROPOSAL</span>
+    <span class="topbar__meta">Internal share only</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header__inner">
+    <div class="brand">
+      <div class="brand__mark"><span>TWS</span></div>
+      <span class="brand__label">TOKYOWORKSPACE｜株式会社CityLights Tokyo様ご提案</span>
+    </div>
+    <span class="header__meta">Mockup Index v1.0</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container reveal">
+    <p class="hero__eng">PROPOSAL — MOCKUP INDEX</p>
+    <h1 class="hero__catch">入居企業事例を、<br>営業資産に。</h1>
+    <p class="hero__title">
+      TOKYOWORKSPACE の最大の欠落「入居企業事例」を、<br>
+      Web記事で終わらせず多面展開するための提案モックアップ集。
+    </p>
+    <p class="hero__lead">
+      1回の事例取材から、Web記事／提案PDF／採用広報用UGCの3つの営業資産を生成する「パッケージ化」のコンセプトと、それを支える事例記事ページの具体的なアウトプットイメージを示します。
+    </p>
+    <div class="hero__meta">
+      <span>提案先：株式会社 CityLights Tokyo 様</span>
+      <span>公開：2026.05</span>
+      <span>制作：MOLTS</span>
+    </div>
+  </div>
+</section>
+
+<!-- Mockups -->
+<section class="mockups">
+  <div class="container">
+    <div class="mockups__head reveal">
+      <div>
+        <p class="mockups__eng">MOCKUPS</p>
+        <h2 class="mockups__title">2つの提案アウトプット</h2>
+      </div>
+      <span class="mockups__count">02 ITEMS</span>
+    </div>
+
+    <div class="grid">
+      <!-- 01 Package -->
+      <a href="mockup_package.html" class="card reveal" aria-label="パッケージ化コンセプト">
+        <div class="card__preview">
+          <iframe src="mockup_package.html" loading="lazy" title="パッケージ化コンセプト プレビュー"></iframe>
+        </div>
+        <div class="card__body">
+          <span class="card__index">MOCKUP 01 — CONCEPT</span>
+          <h3 class="card__title">One Interview, Three Assets.<br>事例パッケージ化コンセプト</h3>
+          <p class="card__sub">経営層向け｜全体構造の提示</p>
+          <p class="card__desc">
+            1回の事例取材から、CVR改善のWeb記事／成約率向上の提案PDF／拡散・被リンクを生むUGC素材へと多面展開する「一粒で三度美味しい」エコシステムの全体像。
+          </p>
+          <div class="card__tags">
+            <span class="card__tag">#多面展開</span>
+            <span class="card__tag">#パッケージ化</span>
+            <span class="card__tag">#コンセプト</span>
+          </div>
+          <span class="card__cta">モックアップを開く</span>
+        </div>
+      </a>
+
+      <!-- 02 Article -->
+      <a href="mockup_article.html" class="card reveal" aria-label="事例記事ページ">
+        <div class="card__preview">
+          <iframe src="mockup_article.html" loading="lazy" title="事例記事ページ プレビュー"></iframe>
+        </div>
+        <div class="card__body">
+          <span class="card__index">MOCKUP 02 — ARTICLE</span>
+          <h3 class="card__title">画一的なオフィスでは出せない自社らしさを。<br>事例記事ページ</h3>
+          <p class="card__sub">採用責任者向け｜記事構造の提示</p>
+          <p class="card__desc">
+            おしゃれな読み物ではなく、経営課題を「経営言語」に翻訳して稟議を前に進めるための事例記事。事業概要 → 思想 → 課題 → パートナー選定 → 物件選定 → 効果 → 経営者メッセージの 7 章構成。
+          </p>
+          <div class="card__tags">
+            <span class="card__tag">#採用力強化</span>
+            <span class="card__tag">#出社の意味づくり</span>
+            <span class="card__tag">#稟議資料</span>
+          </div>
+          <span class="card__cta">モックアップを開く</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Note -->
+    <div class="note reveal">
+      <p class="note__title">NOTE — 共有時のお願い</p>
+      <ul class="note__list">
+        <li>本資料は株式会社 CityLights Tokyo 様向けの提案モックアップです。URL の社外共有はお控えください。</li>
+        <li>掲載されている数値・固有名詞・写真はサンプル目的のダミーです。実データではありません。</li>
+        <li>意匠／文言／構成はフィードバックを受けて随時更新します。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <span>© TOKYOWORKSPACE — Proposal Mockups</span>
+    <span>FOR INTERNAL REVIEW ONLY</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

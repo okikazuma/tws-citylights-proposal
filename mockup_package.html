@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>TWS｜事例パッケージ化コンセプト</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     Design Tokens (from DESIGN.md / KAAAN)
+     ============================================ */
+  :root {
+    /* Typography */
+    --font-family: 'Noto Sans JP', sans-serif;
+    --font-size-xs: 8px;
+    --font-size-sm: 12px;
+    --font-size-md: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 18px;
+    --font-size-2xl: 20px;
+    --font-size-3xl: 24px;
+    --font-size-4xl: 28px;
+    --line-height-base: 24px;
+
+    /* Color */
+    --color-text-primary: #1d1917;
+    --color-text-secondary: #aba8a7;
+    --color-text-tertiary: #4a4241;
+    --color-text-inverse: #7a7574;
+    --color-surface-base: #000000;
+    --color-surface-muted: #ffffff;
+    --color-surface-strong: #d8bb07;
+    --color-border-muted: #dcdbdb;
+    --color-border-strong: #f5f4f4;
+
+    /* Spacing */
+    --space-1: 6px;
+    --space-2: 8px;
+    --space-3: 10px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 64px;
+
+    /* Radius / Motion */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --motion-instant: 150ms;
+    --motion-fast: 200ms;
+  }
+
+  /* ============================================ Reset & Base ============================================ */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-base);
+    font-weight: 400;
+    color: var(--color-text-primary);
+    background: var(--color-surface-muted);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible {
+    outline: 2px solid var(--color-surface-strong);
+    outline-offset: 2px;
+  }
+
+  /* ============================================ Layout ============================================ */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+
+  /* ============================================ Header ============================================ */
+  .site-header {
+    border-bottom: 1px solid var(--color-border-muted);
+    background: var(--color-surface-muted);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .brand__mark {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand__mark span {
+    color: var(--color-surface-strong);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+  .brand__label {
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+  .site-header__meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* ============================================ Hero ============================================ */
+  .hero {
+    padding: var(--space-8) 0;
+  }
+  .hero__eng {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--color-text-tertiary);
+    margin: 0 0 var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .hero__eng::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--color-text-primary);
+  }
+  .hero__catch {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-5);
+  }
+  .hero__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-5);
+  }
+  .hero__title em {
+    font-style: normal;
+    background: linear-gradient(180deg, transparent 62%, var(--color-surface-strong) 62%);
+    padding: 0 4px;
+  }
+  .hero__lead {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-tertiary);
+    max-width: 720px;
+    line-height: 1.85;
+    margin: 0;
+  }
+  .hero__lead strong {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  /* ============================================ Diagram ============================================ */
+  .diagram {
+    padding-bottom: var(--space-8);
+  }
+
+  /* Source card */
+  .source {
+    display: flex;
+    justify-content: center;
+  }
+  .source__card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
+  }
+  .source__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+  .badge {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--color-text-primary);
+    background: var(--color-surface-strong);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-xs);
+  }
+  .badge--num {
+    background: var(--color-surface-base);
+    color: var(--color-surface-strong);
+  }
+  .source__caption {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+  }
+  .source__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-primary);
+  }
+  .source__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+  .source__tile {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-tertiary);
+  }
+  .source__tile--dark {
+    background: var(--color-surface-base);
+    border-color: var(--color-surface-base);
+    color: var(--color-surface-strong);
+  }
+  .source__tile svg { width: 24px; height: 24px; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .chip {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border-muted);
+    padding: var(--space-1) var(--space-3);
+    border-radius: 9999px;
+  }
+
+  /* Trunk */
+  .trunk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: var(--space-4) 0;
+  }
+  .trunk__line {
+    width: 1px;
+    height: var(--space-7);
+    background: var(--color-text-primary);
+  }
+  .trunk__label {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--color-text-primary);
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-surface-strong);
+    border-radius: var(--radius-xs);
+    margin: var(--space-2) 0;
+  }
+
+  /* Output cards */
+  .outputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+  .card {
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-sm);
+    padding: var(--space-6);
+    transition: transform var(--motion-fast) ease,
+                box-shadow var(--motion-fast) ease,
+                border-color var(--motion-instant) ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-surface-strong);
+    box-shadow: 0 12px 32px -12px rgba(29, 25, 23, 0.18);
+  }
+  .card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+  }
+  .card__tag {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--color-text-secondary);
+  }
+  .card__title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 var(--space-2);
+    color: var(--color-text-primary);
+  }
+  .card__effect {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-4);
+  }
+  .card__effect::before {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: var(--color-text-primary);
+  }
+  .card__desc {
+    font-size: var(--font-size-md);
+    color: var(--color-text-tertiary);
+    line-height: 1.8;
+    margin: 0 0 var(--space-4);
+  }
+
+  /* Mock screens inside cards */
+  .mock {
+    background: var(--color-border-strong);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-xs);
+    padding: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  /* PC + Mobile */
+  .mock--web {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+  .mock-pc {
+    flex: 1;
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    overflow: hidden;
+  }
+  .mock-pc__bar {
+    background: var(--color-border-strong);
+    padding: var(--space-1) var(--space-2);
+    display: flex;
+    gap: var(--space-1);
+  }
+  .mock-pc__bar span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--color-border-muted);
+  }
+  .mock-pc__body {
+    padding: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mock-mobile {
+    width: 44px;
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-xs);
+    background: var(--color-surface-muted);
+    overflow: hidden;
+  }
+  .mock-mobile__notch {
+    height: 4px;
+    background: var(--color-border-strong);
+  }
+  .mock-mobile__body {
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .bar {
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-border-muted);
+  }
+  .bar--dark { background: var(--color-text-primary); }
+  .bar--accent { background: var(--color-surface-strong); }
+  .bar--w-3-4 { width: 75%; }
+  .bar--w-2-3 { width: 66%; }
+  .bar--w-5-6 { width: 83%; }
+  .block {
+    height: 28px;
+    border-radius: 2px;
+    background: var(--color-border-strong);
+  }
+  .block--accent { background: var(--color-surface-strong); }
+
+  /* PDF mock */
+  .mock--pdf .pdf-doc {
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-xs);
+    padding: var(--space-3);
+  }
+  .mock--pdf .pdf-doc__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .mock--pdf .pdf-doc__name svg { width: 14px; height: 14px; color: var(--color-text-primary); }
+  .mock--pdf .pdf-doc__name span {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+    letter-spacing: 0.05em;
+  }
+  .pdf-line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .pdf-line__dot {
+    width: 5px; height: 5px;
+    background: var(--color-surface-strong);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* UGC mock */
+  .mock--ugc {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .mock-sns {
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-xs);
+    padding: var(--space-2);
+  }
+  .mock-sns__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+  }
+  .mock-sns__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .mock-sns__icon {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: var(--font-size-xs); font-weight: 700;
+    color: var(--color-surface-muted);
+  }
+  .mock-sns__name {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-text-tertiary);
+  }
+  .mock-sns__tag {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+
+  /* Steps list (Card 2) */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--font-size-md);
+    color: var(--color-text-primary);
+  }
+  .steps__num {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    background: var(--color-surface-strong);
+    width: 20px; height: 20px;
+    border-radius: var(--radius-xs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Button (Card 1) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    font-size: var(--font-size-md);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-text-primary);
+    border-radius: var(--radius-xs);
+    padding: var(--space-3) var(--space-4);
+    transition: background var(--motion-instant) ease,
+                color var(--motion-instant) ease;
+  }
+  .btn:hover {
+    background: var(--color-surface-base);
+    color: var(--color-surface-strong);
+  }
+
+  /* Caption block (Card 3) */
+  .caption {
+    background: var(--color-border-strong);
+    border: 1px solid var(--color-border-muted);
+    border-radius: var(--radius-xs);
+    padding: var(--space-3);
+  }
+  .caption__title {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-1);
+  }
+  .caption__sub {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    letter-spacing: 0.12em;
+    margin: 0;
+  }
+
+  /* ============================================ Outcome strip ============================================ */
+  .outcome {
+    margin-top: var(--space-8);
+    background: var(--color-surface-base);
+    color: var(--color-surface-muted);
+    border-radius: var(--radius-sm);
+    padding: var(--space-7) var(--space-6);
+  }
+  .outcome__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+  .outcome__item + .outcome__item {
+    border-left: 1px solid rgba(255,255,255,0.12);
+    padding-left: var(--space-6);
+  }
+  .outcome__tag {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--color-surface-strong);
+    margin: 0 0 var(--space-3);
+  }
+  .outcome__title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin: 0 0 var(--space-2);
+    color: var(--color-surface-muted);
+  }
+  .outcome__desc {
+    font-size: var(--font-size-md);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ============================================ Contact ============================================ */
+  .contact {
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--color-border-muted);
+  }
+  .contact__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--space-6);
+  }
+  .contact__eng {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--color-text-tertiary);
+    margin: 0 0 var(--space-3);
+  }
+  .contact__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 var(--space-4);
+  }
+  .contact__desc {
+    font-size: var(--font-size-md);
+    color: var(--color-text-tertiary);
+    max-width: 520px;
+    margin: 0;
+    line-height: 1.8;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    background: var(--color-surface-strong);
+    color: var(--color-text-primary);
+    font-weight: 700;
+    font-size: var(--font-size-md);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-xs);
+    border: none;
+    transition: background var(--motion-instant) ease, color var(--motion-instant) ease;
+  }
+  .btn-primary:hover { background: var(--color-surface-base); color: var(--color-surface-strong); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    background: transparent;
+    color: var(--color-text-primary);
+    font-weight: 500;
+    font-size: var(--font-size-md);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-text-primary);
+    transition: background var(--motion-instant) ease, color var(--motion-instant) ease;
+  }
+  .btn-ghost:hover { background: var(--color-surface-base); color: var(--color-surface-strong); border-color: var(--color-surface-base); }
+  @media (max-width: 880px) {
+    .contact__inner { grid-template-columns: 1fr; }
+    .contact__title { font-size: var(--font-size-3xl); }
+  }
+
+  /* ============================================ Footer ============================================ */
+  .site-footer {
+    border-top: 1px solid var(--color-border-muted);
+    background: var(--color-surface-muted);
+  }
+  .site-footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) 0;
+  }
+  .site-footer__copy,
+  .site-footer__meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* ============================================ Responsive ============================================ */
+  @media (max-width: 880px) {
+    .hero__title { font-size: var(--font-size-3xl); }
+    .outputs { grid-template-columns: 1fr; }
+    .outcome__grid { grid-template-columns: 1fr; gap: var(--space-5); }
+    .outcome__item + .outcome__item {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: var(--space-5);
+    }
+    .site-header__meta { display: none; }
+  }
+
+  /* ============================================ Motion: entrance ============================================ */
+  .fade-in { opacity: 0; transform: translateY(8px); animation: fadeIn var(--motion-fast) ease forwards; }
+  .fade-in.delay-1 { animation-delay: 80ms; }
+  .fade-in.delay-2 { animation-delay: 160ms; }
+  .fade-in.delay-3 { animation-delay: 240ms; }
+  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="container site-header__inner">
+    <div class="brand">
+      <div class="brand__mark"><span>TWS</span></div>
+      <span class="brand__label">TOKYOWORKSPACE｜株式会社CityLights Tokyo様ご提案</span>
+    </div>
+    <span class="site-header__meta">事例パッケージ化コンセプト v1.0</span>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="container fade-in">
+    <p class="hero__eng">CONCEPT — CASE STUDY PACKAGE</p>
+    <h1 class="hero__catch">One Interview,<br>Three Assets.</h1>
+    <p class="hero__title">
+      1回の事例取材から、<em>3つ</em>の営業資産を制作します。
+    </p>
+    <p class="hero__lead">
+      入居企業事例を「Web記事」で終わらせない。同一の取材素材から、
+      <strong>①CVR改善のWeb記事 ／ ②成約率向上の提案PDF ／ ③拡散と被リンクを生むUGC素材</strong>へと多面展開する、"一粒で三度美味しい" コンテンツ・エコシステムを設計します。
+    </p>
+  </div>
+</section>
+
+<!-- ============ Diagram ============ -->
+<section class="diagram">
+  <div class="container">
+
+    <!-- Source -->
+    <div class="source fade-in delay-1">
+      <div class="source__card">
+        <div class="source__head">
+          <span class="badge">SOURCE</span>
+          <span class="source__caption">1回の高品質な事例取材</span>
+        </div>
+        <h2 class="source__title">入居企業 1社への取材素材</h2>
+        <div class="source__grid">
+          <div class="source__tile source__tile--dark">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25z"/>
+            </svg>
+          </div>
+          <div class="source__tile">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
+            </svg>
+          </div>
+          <div class="source__tile">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+            </svg>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip">空間写真</span>
+          <span class="chip">経営層インタビュー</span>
+          <span class="chip">移転前後の課題と効果</span>
+          <span class="chip">働き方の翻訳ロジック</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trunk -->
+    <div class="trunk fade-in delay-1">
+      <div class="trunk__line"></div>
+      <div class="trunk__label">DISTRIBUTE</div>
+      <div class="trunk__line"></div>
+    </div>
+
+    <!-- Outputs -->
+    <div class="outputs">
+
+      <!-- Card 1: WEB -->
+      <article class="card fade-in delay-1">
+        <div class="card__head">
+          <span class="badge badge--num">01</span>
+          <span class="card__tag">WEB</span>
+        </div>
+        <h3 class="card__title">自社サイト向け<br>B2B意思決定用 Web記事</h3>
+        <p class="card__effect">→ CVR改善</p>
+
+        <div class="mock mock--web">
+          <div class="mock-pc">
+            <div class="mock-pc__bar"><span></span><span></span><span></span></div>
+            <div class="mock-pc__body">
+              <div class="bar bar--dark bar--w-3-4"></div>
+              <div class="bar"></div>
+              <div class="bar bar--w-5-6"></div>
+              <div class="block"></div>
+              <div class="bar bar--w-2-3"></div>
+            </div>
+          </div>
+          <div class="mock-mobile">
+            <div class="mock-mobile__notch"></div>
+            <div class="mock-mobile__body">
+              <div class="bar bar--dark bar--w-3-4"></div>
+              <div class="block"></div>
+              <div class="bar"></div>
+              <div class="bar bar--w-2-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="card__desc">
+          物件詳細ページや特集ページに埋め込む。検討中の顧客が抱く「うちの会社に合うか？」という不安を、同業・近接業種の事例で解消し、問い合わせ率を引き上げる。
+        </p>
+
+        <button class="btn">移転事例を読む →</button>
+      </article>
+
+      <!-- Card 2: PDF -->
+      <article class="card fade-in delay-2">
+        <div class="card__head">
+          <span class="badge badge--num">02</span>
+          <span class="card__tag">PDF</span>
+        </div>
+        <h3 class="card__title">営業向け<br>提案用PDF資料</h3>
+        <p class="card__effect">→ 成約率向上</p>
+
+        <div class="mock mock--pdf">
+          <div class="pdf-doc">
+            <div class="pdf-doc__name">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/>
+              </svg>
+              <span>CASE_STUDY_2026.pdf</span>
+            </div>
+            <div class="pdf-line"><span class="pdf-line__dot"></span><div class="bar bar--dark" style="flex:1;"></div></div>
+            <div class="bar bar--w-5-6" style="margin-left: 13px;"></div>
+            <div class="pdf-line" style="margin-top: 8px;"><span class="pdf-line__dot"></span><div class="bar bar--dark" style="flex:1;"></div></div>
+            <div class="bar bar--w-2-3" style="margin-left: 13px;"></div>
+            <div class="pdf-line" style="margin-top: 8px;"><span class="pdf-line__dot"></span><div class="bar bar--dark" style="flex:1;"></div></div>
+            <div class="bar bar--w-5-6" style="margin-left: 13px;"></div>
+          </div>
+        </div>
+
+        <p class="card__desc">
+          営業担当者が内見時・初期提案時に同梱して持ち歩く。「会社らしい働き方を空間に翻訳する」という抽象的な強みを、稟議を通すロジックとして実証する。
+        </p>
+
+        <ol class="steps">
+          <li><span class="steps__num">1</span><span>移転前の課題</span></li>
+          <li><span class="steps__num">2</span><span>選定理由（なぜTWSか）</span></li>
+          <li><span class="steps__num">3</span><span>移転後の変化（定量／定性）</span></li>
+        </ol>
+      </article>
+
+      <!-- Card 3: UGC -->
+      <article class="card fade-in delay-3">
+        <div class="card__head">
+          <span class="badge badge--num">03</span>
+          <span class="card__tag">UGC</span>
+        </div>
+        <h3 class="card__title">入居企業向け<br>採用広報用 UGC素材</h3>
+        <p class="card__effect">→ 拡散・被リンク獲得</p>
+
+        <div class="mock mock--ugc">
+          <div class="mock-sns">
+            <div class="mock-sns__head">
+              <div class="mock-sns__brand">
+                <span class="mock-sns__icon" style="background:#00a4bb;">W</span>
+                <span class="mock-sns__name">Wantedly</span>
+              </div>
+              <span class="mock-sns__tag">採用広報</span>
+            </div>
+            <div class="block" style="margin-bottom: 4px;"></div>
+            <div class="bar bar--w-5-6" style="margin-bottom: 3px;"></div>
+            <div class="bar bar--w-3-4"></div>
+          </div>
+          <div class="mock-sns">
+            <div class="mock-sns__head">
+              <div class="mock-sns__brand">
+                <span class="mock-sns__icon" style="background:#1d1917;">n</span>
+                <span class="mock-sns__name">note</span>
+              </div>
+              <span class="mock-sns__tag">企業note</span>
+            </div>
+            <div class="bar" style="margin-bottom: 3px;"></div>
+            <div class="bar bar--w-2-3"></div>
+          </div>
+        </div>
+
+        <p class="card__desc">
+          入居企業の採用担当者がWantedlyやnoteでそのまま二次利用できる素材セット。TWSブランドの自然な拡散と、良質な被リンク獲得を同時に実現。
+        </p>
+
+        <div class="caption">
+          <p class="caption__title">「私たちの新しいオフィス」</p>
+          <p class="caption__sub">PRESENTED BY TOKYOWORKSPACE</p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Outcome strip -->
+    <div class="outcome fade-in delay-3">
+      <div class="outcome__grid">
+        <div class="outcome__item">
+          <p class="outcome__tag">OUTCOME 01</p>
+          <p class="outcome__title">問い合わせ率の改善</p>
+          <p class="outcome__desc">Webに事例が並ぶことで、検討段階の離脱を防ぐ。</p>
+        </div>
+        <div class="outcome__item">
+          <p class="outcome__tag">OUTCOME 02</p>
+          <p class="outcome__title">稟議突破率の向上</p>
+          <p class="outcome__desc">経営層が首を縦に振るロジックを、営業が手元に持つ。</p>
+        </div>
+        <div class="outcome__item">
+          <p class="outcome__tag">OUTCOME 03</p>
+          <p class="outcome__title">ブランドの自然拡散</p>
+          <p class="outcome__desc">入居企業の発信が、TWSへの被リンクとして循環する。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <span class="site-footer__copy">© TOKYOWORKSPACE — Case Study Package Concept</span>
+    <span class="site-footer__meta">Mockup for executive proposal</span>
+  </div>
+</footer>
+
+</body>
+</html>
